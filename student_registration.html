@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7ff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #1f2a48;
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccd3e3;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #223254;
+      box-sizing: border-box;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: #5b7cfb;
+      box-shadow: 0 0 0 3px rgba(91, 124, 251, 0.12);
+    }
+
+    .error-message {
+      color: #d63638;
+      font-size: 14px;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .success-message {
+      color: #146f30;
+      background: #eaf9ee;
+      border: 1px solid #b4dfc8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #4c6ef5;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #3b5bdb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Registration</h1>
+
+    <div id="success" class="success-message">Registration completed successfully!</div>
+
+    <form id="registrationForm" novalidate>
+      <div class="form-field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="Enter full name" required />
+        <div class="error-message" id="nameError">Please enter a valid name.</div>
+      </div>
+
+      <div class="form-field">
+        <label for="dob">Date of Birth</label>
+        <input id="dob" name="dob" type="date" required />
+        <div class="error-message" id="dobError">Please enter a valid date of birth that is not in the future.</div>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="student@example.com" required />
+        <div class="error-message" id="emailError">Please enter a valid email address.</div>
+      </div>
+
+      <div class="form-field">
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" type="tel" placeholder="1234567890" required pattern="\d{10}" />
+        <div class="error-message" id="phoneError">Please enter a 10-digit phone number.</div>
+      </div>
+
+      <div class="form-field">
+        <label for="studentClass">Class</label>
+        <select id="studentClass" name="studentClass" required>
+          <option value="">Select class</option>
+          <option value="Grade 6">Grade 6</option>
+          <option value="Grade 7">Grade 7</option>
+          <option value="Grade 8">Grade 8</option>
+          <option value="Grade 9">Grade 9</option>
+          <option value="Grade 10">Grade 10</option>
+          <option value="Grade 11">Grade 11</option>
+          <option value="Grade 12">Grade 12</option>
+        </select>
+        <div class="error-message" id="classError">Please select the student's class.</div>
+      </div>
+
+      <button type="submit">Register Student</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const successMessage = document.getElementById('success');
+
+    const fullName = document.getElementById('fullName');
+    const dob = document.getElementById('dob');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const studentClass = document.getElementById('studentClass');
+
+    const nameError = document.getElementById('nameError');
+    const dobError = document.getElementById('dobError');
+    const emailError = document.getElementById('emailError');
+    const phoneError = document.getElementById('phoneError');
+    const classError = document.getElementById('classError');
+
+    function showError(element, messageElement) {
+      element.classList.add('invalid');
+      messageElement.style.display = 'block';
+    }
+
+    function hideError(messageElement) {
+      messageElement.style.display = 'none';
+    }
+
+    function validateName() {
+      const value = fullName.value.trim();
+      const isValid = value.length >= 2 && /^[A-Za-z \-']+$/.test(value);
+      if (!isValid) {
+        showError(fullName, nameError);
+      } else {
+        hideError(nameError);
+      }
+      return isValid;
+    }
+
+    function validateDob() {
+      const value = dob.value;
+      const date = new Date(value);
+      const now = new Date();
+      const isValid = value && date < now;
+      if (!isValid) {
+        showError(dob, dobError);
+      } else {
+        hideError(dobError);
+      }
+      return isValid;
+    }
+
+    function validateEmail() {
+      const isValid = email.checkValidity();
+      if (!isValid) {
+        showError(email, emailError);
+      } else {
+        hideError(emailError);
+      }
+      return isValid;
+    }
+
+    function validatePhone() {
+      const value = phone.value.trim();
+      const isValid = /^\d{10}$/.test(value);
+      if (!isValid) {
+        showError(phone, phoneError);
+      } else {
+        hideError(phoneError);
+      }
+      return isValid;
+    }
+
+    function validateClass() {
+      const isValid = studentClass.value !== '';
+      if (!isValid) {
+        showError(studentClass, classError);
+      } else {
+        hideError(classError);
+      }
+      return isValid;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const validName = validateName();
+      const validDob = validateDob();
+      const validEmail = validateEmail();
+      const validPhone = validatePhone();
+      const validClass = validateClass();
+
+      if (validName && validDob && validEmail && validPhone && validClass) {
+        successMessage.style.display = 'block';
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+        form.reset();
+      } else {
+        successMessage.style.display = 'none';
+      }
+    });
+
+    fullName.addEventListener('input', validateName);
+    dob.addEventListener('change', validateDob);
+    email.addEventListener('input', validateEmail);
+    phone.addEventListener('input', validatePhone);
+    studentClass.addEventListener('change', validateClass);
+  </script>
+</body>
+</html>
